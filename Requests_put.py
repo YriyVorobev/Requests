@@ -1,0 +1,41 @@
+import requests
+
+update_user = requests.put(
+    url="https://petstore.swagger.io/v2/pet",
+    headers= {
+        "Authorization": "eyJhbGciOiJIUzI1NiIsImtpZCI6IldGZlRBQ0hzYUhvQ3VML1MiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL215a290cWJvY2t6dnphY2NjdWJ6LnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiIwNjA5MzhiYi0wZmM0LTQ4ZDAtYmIyNy04YTRmMjczMTFmZWIiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzU4NjQzODgwLCJpYXQiOjE3NTgwNDM4ODAsImVtYWlsIjoicmVidXNxYWVAZ21haWwuY29tIiwicGhvbmUiOiIiLCJhcHBfbWV0YWRhdGEiOnsicHJvdmlkZXIiOiJnaXRodWIiLCJwcm92aWRlcnMiOlsiZ2l0aHViIl19LCJ1c2VyX21ldGFkYXRhIjp7ImF2YXRhcl91cmwiOiJodHRwczovL2F2YXRhcnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3UvMTY0NjUzMzg1P3Y9NCIsImVtYWlsIjoicmVidXNxYWVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IkFsZXgiLCJpc3MiOiJodHRwczovL2FwaS5naXRodWIuY29tIiwibmFtZSI6IkFsZXgiLCJwaG9uZV92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6IlJlYnVzQVFBIiwicHJvdmlkZXJfaWQiOiIxNjQ2NTMzODUiLCJzdWIiOiIxNjQ2NTMzODUiLCJ1c2VyX25hbWUiOiJSZWJ1c0FRQSJ9LCJyb2xlIjoiYXV0aGVudGljYXRlZCIsImFhbCI6ImFhbDEiLCJhbXIiOlt7Im1ldGhvZCI6Im9hdXRoIiwidGltZXN0YW1wIjoxNzU2Nzk1NTcyfV0sInNlc3Npb25faWQiOiJhZWRkYjhmOC0zY2RkLTRhYjYtYTg0NS0xYTI3OGE5ODdmMjYiLCJpc19hbm9ueW1vdXMiOmZhbHNlfQ.cG8M_Joo-beOGV7Z8hqe12OXgpdglBaZYav59U0V5o0"
+    },
+    json={
+
+  "id": 112,
+  "category": {
+    "id": 76,
+    "name": "Borrower"
+  },
+  "name": "doggie-style",
+  "photoUrls": [
+    "https://www.google.com"
+  ],
+  "tags": [
+    {
+      "id": 16,
+      "name": "Santa-Klaus"
+    }
+  ],
+  "status": "available"
+
+    }
+)
+
+user_put = update_user.json()["id"]
+
+get_user = requests.get(
+    url= f"https://petstore.swagger.io/v2/pet/{user_put}",
+    headers={
+        "Authorization": "eyJhbGciOiJIUzI1NiIsImtpZCI6IldGZlRBQ0hzYUhvQ3VML1MiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL215a290cWJvY2t6dnphY2NjdWJ6LnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiIwNjA5MzhiYi0wZmM0LTQ4ZDAtYmIyNy04YTRmMjczMTFmZWIiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzU4NjQzODgwLCJpYXQiOjE3NTgwNDM4ODAsImVtYWlsIjoicmVidXNxYWVAZ21haWwuY29tIiwicGhvbmUiOiIiLCJhcHBfbWV0YWRhdGEiOnsicHJvdmlkZXIiOiJnaXRodWIiLCJwcm92aWRlcnMiOlsiZ2l0aHViIl19LCJ1c2VyX21ldGFkYXRhIjp7ImF2YXRhcl91cmwiOiJodHRwczovL2F2YXRhcnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3UvMTY0NjUzMzg1P3Y9NCIsImVtYWlsIjoicmVidXNxYWVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IkFsZXgiLCJpc3MiOiJodHRwczovL2FwaS5naXRodWIuY29tIiwibmFtZSI6IkFsZXgiLCJwaG9uZV92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6IlJlYnVzQVFBIiwicHJvdmlkZXJfaWQiOiIxNjQ2NTMzODUiLCJzdWIiOiIxNjQ2NTMzODUiLCJ1c2VyX25hbWUiOiJSZWJ1c0FRQSJ9LCJyb2xlIjoiYXV0aGVudGljYXRlZCIsImFhbCI6ImFhbDEiLCJhbXIiOlt7Im1ldGhvZCI6Im9hdXRoIiwidGltZXN0YW1wIjoxNzU2Nzk1NTcyfV0sInNlc3Npb25faWQiOiJhZWRkYjhmOC0zY2RkLTRhYjYtYTg0NS0xYTI3OGE5ODdmMjYiLCJpc19hbm9ueW1vdXMiOmZhbHNlfQ.cG8M_Joo-beOGV7Z8hqe12OXgpdglBaZYav59U0V5o0"
+    }
+)
+
+print(get_user.json())
+
+assert get_user.status_code == 200
